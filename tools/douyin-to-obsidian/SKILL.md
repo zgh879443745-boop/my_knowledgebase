@@ -62,11 +62,13 @@ set API_KEY=your_siliconflow_api_key
 ```python
 OBSIDIAN_PATH = Path("你的Obsidian笔记仓库路径")
 TEMP_PATH = Path("临时文件目录")
-WHISPER_MODEL = "base"  # 可选: tiny, base, small, medium, large
+WHISPER_MODEL = "small"  # 可选: tiny, base, small, medium, large
 PYTHON_PATH = sys.executable  # Python 解释器路径
 ```
 
 > 如果不创建 `config.py`，脚本会使用默认值（Obsidian 路径为用户主目录下的 ObsidianVault）。
+>
+> **模型选择**：中文短视频建议 `small` 起步（默认值）。`base` 明显更容易出同音错字（实测同一段 28 秒视频，`base` 出现「不结图 / 可坊运行处 / Stock」等错误，`small` 基本正确）；`small` 首次运行会下载约 **461MB** 模型到 `~/.cache/whisper/`，CPU 识别也慢一些。临时切换：`--model base`。
 
 ## 使用方式
 
@@ -80,8 +82,17 @@ PYTHON_PATH = sys.executable  # Python 解释器路径
 ### 方式二：命令行
 
 ```bash
-# 完整处理（下载+识别+保存Obsidian）
+# 完整处理（下载+识别+落盘）
 python douyin_to_obsidian.py --link "抖音分享链接"
+
+# 只取转录、不落盘（推荐给知识库合入流程：正式笔记由知识库模板写入）
+python douyin_to_obsidian.py --link "抖音分享链接" --no-save
+
+# 指定作者（写入文件名与 frontmatter，避免出现「未知作者」）
+python douyin_to_obsidian.py --link "抖音分享链接" --author "某博主"
+
+# 指定 Whisper 模型（覆盖 config.py）
+python douyin_to_obsidian.py --link "抖音分享链接" --model base
 
 # 仅获取视频信息，不处理音频
 python douyin_to_obsidian.py --link "抖音分享链接" --no-audio
@@ -89,6 +100,8 @@ python douyin_to_obsidian.py --link "抖音分享链接" --no-audio
 # 保留临时文件（视频、音频）
 python douyin_to_obsidian.py --link "抖音分享链接" --keep-temp
 ```
+
+> 无论是否落盘，脚本结束都会输出 `__RESULT__` JSON：`{video_id, title, author, transcript, note_path}`，便于 Agent 直接取转录。
 
 ### 方式三：单独使用下载模块
 
@@ -105,7 +118,7 @@ python douyin_downloader.py --link "链接" --action extract --output ./output
 
 ## 输出格式
 
-生成的 Obsidian 笔记包含：
+落盘时生成的笔记是**极简原始稿**（用于快速留存转录），**不是**知识库的正式模板：
 
 ```markdown
 ---
@@ -113,6 +126,7 @@ title: 视频标题
 tags: [抖音, 视频笔记, 2026]
 source: 视频链接
 date: 2026-05-14
+author: 作者名   # 仅在传入 --author 时出现
 ---
 
 # 视频标题
@@ -125,6 +139,8 @@ date: 2026-05-14
 
 - 
 ```
+
+> ⚠️ **与知识库模板的分工**：本脚本的模板不含「视频摘要 / 核心观点 / related 双链 / 具体标签」，标签也只有通用词。知识库合入（流程A）应使用 `--no-save` 只取转录，再按 `AGENTS.md` 的笔记模板由 Agent 写入正式笔记——**不要**让本脚本的原始稿充数，也不要留下它产生的 `-未知作者` 稿造成重复。
 
 ## 错字修正
 
@@ -147,3 +163,8 @@ date: 2026-05-14
 | Whisper 识别失败 | 检查 FFmpeg 是否安装：`python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"` |
 | 视频下载失败 | 抖音链接可能过期，重新获取分享链接 |
 | Obsidian 路径错误 | 检查 `config.py` 中的 `OBSIDIAN_PATH` 是否正确 |
+| **转录错字明显偏多** | 换更大的模型：`--model small`（默认）或 `medium`；`base` 仅适合快速预览 |
+| **解析报 `Fresh cookies (not necessarily logged in) are needed`** | 抖音详情接口需要有效 Cookie。脚本按「持久化 Cookie → yt-dlp → 打开登录窗口」链路降级，可用环境变量显式指定有效会话：`DOUYIN_PERSISTENT_COOKIE_FILE`（Netscape 格式 Cookie 文件）、`DOUYIN_FAVORITES_PROFILE_DIR`（浏览器 profile 目录）。 |
+| **无人值守时突然弹出登录窗口并等待** | Cookie 全部失效时脚本会 `login_and_persist_cookie_file(timeout_seconds=300)` 打开可见窗口等扫码。这不是“登录态被人弄丢”，而是降级弹窗；请先用上面两个环境变量喂入有效会话，或事先登录 `douyin-favorites-to-knowledge`。注意该链路默认用的是 **douyin-favorites-to-knowledge 自己的 profile**，与 `get-ai-video-link` 的 profile 不是同一个。 |
+| **受限环境（沙箱/权限）下工具失败** | 子进程可能写不了工作区外路径。做法：① `TEMP`/`TMP` 指向工作区内；② profile 与 Cookie 文件都放到工作区内，用上面两个环境变量指向它们。 |
+| **出现 `-未知作者` 的稿子** | 未传 `--author` 时的默认命名；知识库合入请用 `--no-save`，避免产生半成品稿 |

@@ -117,13 +117,14 @@ def extract_audio(video_path, audio_path=None):
     return Path(audio_path)
 
 
-def transcribe_with_whisper(audio_path):
+def transcribe_with_whisper(audio_path, model_name=None):
     setup_ffmpeg()
+    model_name = model_name or WHISPER_MODEL
 
     try:
         import whisper
-        print("正在加载 Whisper 模型...")
-        model = whisper.load_model(WHISPER_MODEL)
+        print(f"正在加载 Whisper 模型 ({model_name})...")
+        model = whisper.load_model(model_name)
         print("正在识别语音...")
         result = model.transcribe(str(audio_path), language='zh')
         text_len = len(result['text'])
@@ -136,7 +137,7 @@ def transcribe_with_whisper(audio_path):
             f.write(f'''
 import whisper
 audio_path = r"{audio_path}"
-model_name = "{WHISPER_MODEL}"
+model_name = "{model_name}"
 print(f"正在加载 {{model_name}} 模型...")
 model = whisper.load_model(model_name)
 print("正在识别语音...")
@@ -158,27 +159,36 @@ with open(r"{Path(TEMP_PATH) / 'whisper_result.json'}", 'w', encoding='utf-8') a
                 temp_script.unlink()
 
 
-def save_to_obsidian(video_id, title, transcript, video_url, target="personal"):
+def _safe_name(text):
+    """把标题/作者清洗成合法的文件名片段"""
+    safe = re.sub(r'[\\/:*?"<>|]', '_', text or '')
+    safe = safe.replace('\n', ' ').replace('\r', ' ').replace('#', '')
+    return re.sub(r'\s+', ' ', safe).strip()
+
+
+def save_to_obsidian(video_id, title, transcript, video_url, target="personal", author=None):
     date_str = datetime.now().strftime("%Y-%m-%d")
-    safe_title = re.sub(r'[\\/:*?"<>|]', '_', title)
-    safe_title = safe_title.replace('\n', ' ').replace('\r', ' ').replace('#', '')
-    safe_title = re.sub(r'\s+', ' ', safe_title).strip()
+    safe_title = _safe_name(title)
     if len(safe_title) > 80:
         safe_title = safe_title[:77] + '...' 
-    
+
+    author_name = (author or "").strip() or "未知作者"
+    safe_author = _safe_name(author_name)
+
     if target == "aihot":
         target_dir = OBSIDIAN_PATH / "ai-hotspots" / "hotspots"
     else:
         target_dir = OBSIDIAN_PATH / "personal" / "notes"
     target_dir.mkdir(parents=True, exist_ok=True)
-    transcript_path = target_dir / f"抖音-{safe_title}-未知作者.md"
+    transcript_path = target_dir / f"抖音-{safe_title}-{safe_author}.md"
 
+    author_line = f"author: {author_name}\n" if author else ""
     frontmatter = f"""---
 title: {safe_title}
 tags: [抖音, 视频笔记, {date_str[:4]}]
 source: {video_url}
 date: {date_str}
----
+{author_line}---
 
 # {safe_title}
 
@@ -198,7 +208,8 @@ date: {date_str}
     return transcript_path
 
 
-def process_douyin_video(link, keep_temp=False, no_audio=False, target="personal"):
+def process_douyin_video(link, keep_temp=False, no_audio=False, target="personal",
+                         save=True, author=None, model=None):
     print("=" * 60)
     print("抖音视频下载和转录工具")
     print("=" * 60)
@@ -220,12 +231,18 @@ def process_douyin_video(link, keep_temp=False, no_audio=False, target="personal
         audio_path = extract_audio(video_path)
 
         print("\n【步骤4】语音识别...")
-        transcript = transcribe_with_whisper(audio_path)
+        transcript = transcribe_with_whisper(audio_path, model_name=model)
     else:
         print("⚠️  跳过音频处理，仅保存视频信息")
 
-    print("\n【步骤5】保存到 Obsidian...")
-    note_path = save_to_obsidian(video_id, title, transcript, link, target)
+    # 知识库合入流程使用 --no-save：只取转录，正式笔记按知识库模板由 Agent 写入，
+    # 避免本脚本内置的简化模板覆盖/污染知识库命名与 frontmatter 规范。
+    if save:
+        print("\n【步骤5】保存到 Obsidian...")
+        note_path = save_to_obsidian(video_id, title, transcript, link, target, author=author)
+    else:
+        print("\n【步骤5】已跳过落盘（--no-save），不写入任何笔记文件")
+        note_path = None
 
     if not keep_temp and not no_audio:
         print("\n【清理】删除视频和音频文件...")
@@ -243,15 +260,20 @@ def process_douyin_video(link, keep_temp=False, no_audio=False, target="personal
     print("\n" + "=" * 60)
     print("✓ 处理完成！")
     print("=" * 60)
-    print("\n文件已直接保存到 Obsidian 目录：")
-    print(f"  - 笔记文件: {note_path}")
+    if note_path:
+        print("\n文件已直接保存到 Obsidian 目录：")
+        print(f"  - 笔记文件: {note_path}")
 
-    return {
+    result = {
         'video_id': video_id,
         'title': title,
+        'author': author or '',
         'transcript': transcript,
-        'note_path': note_path
+        'note_path': str(note_path) if note_path else None
     }
+    print("\n__RESULT__")
+    print(json.dumps(result, ensure_ascii=False))
+    return result
 
 
 def main():
@@ -266,6 +288,13 @@ def main():
                         help="跳过音频处理，仅保存视频信息")
     parser.add_argument("--target", "-t", default="personal", choices=["personal", "aihot"],
                         help="目标知识库: personal(默认) 或 aihot")
+    parser.add_argument("--no-save", action="store_true",
+                        help="不落盘：只输出转录（配合知识库模板流程使用）")
+    parser.add_argument("--author", default=None,
+                        help="作者名，用于文件名与 frontmatter（默认 未知作者）")
+    parser.add_argument("--model", default=None,
+                        choices=["tiny", "base", "small", "medium", "large"],
+                        help=f"Whisper 模型（默认取 config.py 的 WHISPER_MODEL={WHISPER_MODEL}）")
 
     args = parser.parse_args()
 
@@ -274,7 +303,10 @@ def main():
             link=args.link,
             keep_temp=args.keep_temp,
             no_audio=args.no_audio,
-            target=args.target
+            target=args.target,
+            save=not args.no_save,
+            author=args.author,
+            model=args.model
         )
     except Exception as e:
         print(f"\n错误: {e}", file=sys.stderr)

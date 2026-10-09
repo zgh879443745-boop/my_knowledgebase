@@ -1,4 +1,4 @@
-﻿---
+---
 title: MOC-Agent
 tags: [MOC, Agent, AI]
 date: 2026-07-29
@@ -18,6 +18,7 @@ date: 2026-07-29
 | [[抖音-一个Skill让Agent自动操作浏览器，告别重复枯燥任务 #AI #科技 #计算机 #编程 #Agent-未知作者]] | EgoLight，浏览器自动化 Agent |
 | [[抖音-Agent 接 SaaS 别直接塞密钥 Agent 想进邮箱、文档、数据表和代码仓库，真正危险的是凭证边界。OpenConnector 官方描述是开源认证...-未知作者]] | Agent 凭证安全，OpenConnector |
 | [[抖音-LLM Wiki 和 GBrain 真正的差别-Frank的Agent实验室]] | Agent 长期记忆，知识操作系统 |
+| [[抖音-帮你操作windows的开源项目-企鹅加德]] | Windows-MCP：MCP 操作 Windows，UI Automation 路线（视觉可选） |
 
 ## 🔗 关联概念
 

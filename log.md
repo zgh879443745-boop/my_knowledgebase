@@ -82,3 +82,26 @@
 - 保存路径：`ai-hotspots/hotspots/AI热点-2026-10-08.md`
 - 速览路径：`今日热点速览.md`
 - 索引状态：✅ `index.md` 已存在今日热点条目，无重复追加
+
+## [2026-10-09] ingest | 抖音「Ai」收藏夹第一条合入个人知识库
+- **视频链接**: https://www.douyin.com/video/7693757870375319142
+- **视频标题**: 帮你操作windows的开源项目
+- **视频作者**: 企鹅加德
+- **来源说明**: 通过 `get-ai-video-link` 在线采集抖音「Ai」收藏夹（`collects_id=7610341807192299291`），取**实时第一条**；未使用缓存清单/历史链接降级
+- **保存路径**: `personal/notes/抖音-帮你操作windows的开源项目-企鹅加德.md`
+- **转录处理**: base 模型 172 字 → small 模型复识别 + `text_corrections.json` + 人工修正（经用户确认）
+- **关联建立**: related = `[[MOC-Agent]]`、`[[抖音-让Codex干活飞起-小韦用AI]]`；正文双链 `[[MCP]]`、`[[Agent]]`、`[[Computer Use]]`、`[[EgoLight]]`
+- **MOC 更新**: `personal/mocs/MOC-Agent.md` 已追加入口
+- **索引更新**: ✅ `index.md` 个人知识库段落（个人笔记 2 → 3），最后更新日期 2026-10-09
+- **图谱检查**: `lint_reports/lint-graph-20261009.md`（幽灵节点 1：`MCP`，未达阈值仅记录；新增孤立笔记 0）
+- **缓存清单刷新**: `personal/notes/douyin-ai-favorites-links.json` 101 → 120 条（工具增量语义）
+- **概念页**: 未新增（`MCP` 引用数 1 < 3 阈值）
+
+## [2026-10-09] verify | 在线查证视频所指项目并补进笔记
+- **笔记**: `personal/notes/抖音-帮你操作windows的开源项目-企鹅加德.md`
+- **结论**: 视频所指开源项目 = **CursorTouch/Windows-MCP**（MCP Server for Computer Use in Windows，MIT）
+- **依据**: Vision Optional（不依赖传统视觉模型）+ Windows UI Automation 可访问性树 + platform 徽章 Windows 7–11 + 官方原文「latency … 0.2 to 0.5 secs」四项逐条对应，其中动作间隔为逐字命中
+- **Star 数**: 视频口述 7.7K；第三方快照（2026-08-27）6,836，量级一致；GitHub API 当日限流未取实时值
+- **偏差修正**: 视频「不截图」说法不严谨——Windows-MCP 保留 `Screenshot`/`Snapshot` 工具，准确表述为「默认走可访问性树、视觉可选」
+- **同步更新**: `index.md` 摘要与标签、`personal/mocs/MOC-Agent.md` 入口描述、笔记 frontmatter 标签新增 `Windows-MCP`
+- **图谱检查**: 幽灵节点仍为 1（`MCP`），未达 ≥3 阈值，`concepts/` 不新增页面

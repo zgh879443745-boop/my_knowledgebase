@@ -1,88 +1,119 @@
 ---
 name: get-ai-video-link
-description: \u4ece\u6296\u97f3\u6536\u85cf\u5939\u300cAi\u300d\u63d0\u53d6\u89c6\u9891\u94fe\u63a5\uff0c\u751f\u6210\u7ed3\u6784\u5316\u6587\u6863\u3002\u9996\u6b21\u8fd0\u884c\u65f6\u521b\u5efa JSON + Markdown \u53cc\u683c\u5f0f\u6587\u6863\uff1b\u540e\u7eed\u8fd0\u884c\u65f6\u589e\u91cf\u66f4\u65b0\uff0c\u4ec5\u8ffd\u52a0\u65b0\u89c6\u9891\uff0c\u81ea\u52a8\u53bb\u91cd\u9632\u91cd\u3002\u6240\u6709\u94fe\u63a5\u683c\u5f0f\u4e3a https://www.douyin.com/video/{aweme_id}\uff0c\u53ef\u76f4\u63a5\u5582\u7ed9 douyin-to-obsidian skill \u505a\u540e\u7eed\u89e3\u6790\u3002
+description: 从抖音收藏夹「Ai」提取视频链接，生成结构化文档。首次运行时创建 JSON + Markdown 双格式文档；后续运行时增量更新，仅追加新视频，自动去重防重。所有链接格式为 https://www.douyin.com/video/{aweme_id}，可直接喂给 douyin-to-obsidian skill 做后续解析。
 ---
 
-# get-ai-video-link \u2014 \u6296\u97f3 Ai \u6536\u85cf\u5939\u94fe\u63a5\u91c7\u96c6
+# get-ai-video-link — 抖音 Ai 收藏夹链接采集
 
-## \u7528\u9014
+## 用途
 
-\u81ea\u52a8\u4ece\u6296\u97f3\u5df2\u767b\u5f55\u8d26\u53f7\u7684\u6536\u85cf\u5939\u300cAi\u300d\u4e2d\u63d0\u53d6\u89c6\u9891\u94fe\u63a5\uff0c\u8f93\u51fa JSON + Markdown \u53cc\u683c\u5f0f\u7ed3\u6784\u5316\u6587\u6863\u3002\u652f\u6301\u589e\u91cf\u66f4\u65b0\uff1a\u5df2\u6709\u6587\u6863\u4e0d\u4f1a\u4e22\u5931\u6570\u636e\uff0c\u53ea\u8ffd\u52a0\u65b0\u589e\u89c6\u9891\u3002
+自动从抖音已登录账号的收藏夹「Ai」中提取视频链接，输出 JSON + Markdown 双格式结构化文档。支持增量更新：已有文档不会丢失数据，只追加新增视频。
 
-## \u524d\u7f6e\u6761\u4ef6
+## 前置条件
 
-- Python 3.10+ \u4e14\u5df2\u5b89\u88c5 venv\uff08\u89c1\u5b89\u88c5\u6b65\u9aa4\uff09
-- \u5df2\u901a\u8fc7 `python browser_login.py login` \u767b\u5f55\u6296\u97f3
+- Python 3.10+ 且已安装 venv（见安装步骤）
+- 已通过 `python browser_login.py login` 登录抖音
+- **受限环境附加项**（目录不可写、沙箱、CI 等）：
+  - `TEMP` / `TMP` 指向可写目录（否则 Playwright 会 `EPERM mkdtemp`）
+  - `DOUYIN_PROFILE_DIR` 指向可写且可读的浏览器 profile 目录（默认在 `%LOCALAPPDATA%`，此类环境常读写受限）
+  - 示例：
+    ```powershell
+    $env:TEMP = "D:\my_knowledgebase\.tmp"; $env:TMP = $env:TEMP
+    $env:DOUYIN_PROFILE_DIR = "D:\my_knowledgebase\.tmp\douyin-profile"
+    ```
 
-## \u6267\u884c\u547d\u4ee4
+## 执行命令
 
 ```powershell
-# \u8fdb\u5165\u9879\u76ee\u76ee\u5f55
+# 进入项目目录
 cd D:\my_knowledgebase\tools\get-ai-video-link
 
-# \u6fc0\u6d3b venv
+# 激活 venv
 .venv\Scripts\activate
 
-# \u9ed8\u8ba4\u91c7\u96c6 100 \u6761
+# 默认采集 100 条
 python collect_ai_links.py
 
-# \u6307\u5b9a\u6570\u91cf
+# 指定数量
 python collect_ai_links.py --max 200
 
-# \u767b\u5f55\u7ba1\u7406
-python browser_login.py login    # \u767b\u5f55
-python browser_login.py status   # \u72b6\u6001\u68c0\u67e5
-python browser_login.py logout   # \u767b\u51fa
+# 登录管理
+python browser_login.py login    # 登录
+python browser_login.py status   # 状态检查
+python browser_login.py logout   # 登出
 ```
 
-## \u8fd0\u884c\u6d41\u7a0b
+## 运行流程
 
-1. **\u68c0\u67e5\u767b\u5f55\u6001**\uff1a\u672a\u767b\u5f55\u5219\u62a5\u9519\uff0c\u63d0\u793a\u5148\u8fd0\u884c login
-2. **\u52a0\u8f7d\u5df2\u6709\u6570\u636e**\uff1a\u8bfb\u53d6 `douyin-ai-favorites-links.json`\uff0c\u6784\u5efa `aweme_id \u2192 item` \u6620\u5c04
-3. **\u8c03\u7528\u6296\u97f3 API**\uff1a\u4f7f\u7528 Playwright \u590d\u7528\u767b\u5f55 session\uff0c\u8c03\u7528 `collects/video/list` API\uff08`collects_id=7610341807192299291`\uff09\u5206\u9875\u91c7\u96c6
-4. **\u53bb\u91cd\u5408\u5e76**\uff1a\u6309 `aweme_id` \u53bb\u91cd\uff0c\u65b0\u89c6\u9891\u8ffd\u52a0\u5230\u5df2\u6709\u5217\u8868\u672b\u5c3e
-5. **\u5199\u5165\u53cc\u683c\u5f0f\u6587\u6863**\uff1a
-   - `D:\my_knowledgebase\personal\notes\douyin-ai-favorites-links.json` \u2014 \u7ed3\u6784\u5316\u6570\u636e
-   - `D:\my_knowledgebase\personal\notes\douyin-ai-favorites.md` \u2014 \u53ef\u8bfb\u6587\u6863
+1. **检查登录态**：未登录则报错，提示先运行 login
+2. **加载已有数据**：读取 `douyin-ai-favorites-links.json`，构建 `aweme_id → item` 映射
+3. **调用抖音 API**：使用 Playwright 复用登录 session，调用 `collects/video/list` API（`collects_id=7610341807192299291`）分页采集
+4. **去重合并**：按 `aweme_id` 去重，新视频追加到已有列表末尾
+5. **写入双格式文档**：
+   - `D:\my_knowledgebase\personal\notes\douyin-ai-favorites-links.json` — 结构化数据
+   - `D:\my_knowledgebase\personal\notes\douyin-ai-favorites.md` — 可读文档
 
-## \u8f93\u51fa\u6587\u4ef6
+## 输出文件
 
-| \u6587\u4ef6 | \u8def\u5f84 | \u8bf4\u660e |
+| 文件 | 路径 | 说明 |
 |------|------|------|
 | JSON | `D:\my_knowledgebase\personal\notes\douyin-ai-favorites-links.json` | `[{index, aweme_id, title, author, url}]` |
-| MD | `D:\my_knowledgebase\personal\notes\douyin-ai-favorites.md` | \u5e26\u5143\u6570\u636e\u3001\u94fe\u63a5\u5217\u8868\u3001\u7edf\u8ba1\u4fe1\u606f |
+| MD | `D:\my_knowledgebase\personal\notes\douyin-ai-favorites.md` | 带元数据、链接列表、统计信息 |
 
-## Agent \u4f7f\u7528\u6307\u5f15
+## Agent 使用指引
 
-\u5f53\u7528\u6237\u8981\u6c42\u201c\u66f4\u65b0 Ai \u6536\u85cf\u5939\u94fe\u63a5\u201d\u6216\u201c\u5237\u65b0\u6296\u97f3\u6536\u85cf\u201d\u65f6\uff1a
+当用户要求“更新 Ai 收藏夹链接”或“刷新抖音收藏”，或要求取收藏夹某条视频时：
 
-1. \u6267\u884c\u4e0a\u8ff0\u547d\u4ee4
-2. \u89e3\u6790\u7ec8\u7aef\u8f93\u51fa\u7684 `__RESULT__` JSON \u5757\uff0c\u83b7\u53d6 `{total, new, json, md}`
-3. \u5411\u7528\u6237\u62a5\u544a\uff1a\u603b\u6570 X \u6761\uff0c\u672c\u6b21\u65b0\u589e Y \u6761
-4. \u5982 `new > 0`\uff0c\u63d0\u793a\u7528\u6237\u53ef\u4ee5\u8fd0\u884c `douyin-to-obsidian` \u89e3\u6790\u65b0\u589e\u94fe\u63a5
+1. 执行上述命令
+2. 解析终端输出的 `__RESULT__` JSON 块，获取 `{total, new, json, md}`
+3. 向用户报告：总数 X 条，本次新增 Y 条
+4. 如 `new > 0`，提示用户可以运行 `douyin-to-obsidian` 解析新增链接
 
-## \u53bb\u91cd\u4e0e\u9632\u91cd\u673a\u5236
+### 硬性约束
 
-- \u53bb\u91cd\u952e\uff1a`aweme_id`\uff08\u6296\u97f3\u89c6\u9891\u552f\u4e00\u6807\u8bc6\uff09
-- \u5df2\u6709\u6587\u6863\u4e0d\u4f1a\u88ab\u8986\u76d6\uff0c\u65b0\u6570\u636e\u53ea\u8ffd\u52a0
-- \u6bcf\u4e2a `aweme_id` \u5bf9\u5e94\u552f\u4e00 URL\uff1a`https://www.douyin.com/video/{aweme_id}`
-- JSON \u6587\u4ef6\u4f5c\u4e3a\u552f\u4e00\u771f\u5b9e\u6570\u636e\u6e90\uff08Single Source of Truth\uff09\uff0cMarkdown \u7531 JSON \u6d3e\u751f
+- **禁止用本地清单降级**：`douyin-ai-favorites-links.json` / `douyin-ai-favorites.md` 只是本地缓存清单。取不到线上数据时（未登录、API 非 0、浏览器起不来），必须中断并如实报告，**不得**拿清单里的历史链接充当“当前收藏夹内容”。
+- **“第一条”要取实时顺序**：见上方「顺序语义」，`index: 1` 不是收藏夹第一条。
+- **受限环境先铺路**：若当前环境子进程写不了 `%TEMP%` / 用户目录，先设 `TEMP`、`TMP` 到工作区内，并把 profile 复制进工作区后用 `DOUYIN_PROFILE_DIR` 指定，再执行采集。
 
-## \u6545\u969c\u5904\u7406
+## 去重与防重机制
 
-| \u95ee\u9898 | \u5904\u7406 |
+- 去重键：`aweme_id`（抖音视频唯一标识）
+- 已有文档不会被覆盖，新数据只追加
+- 每个 `aweme_id` 对应唯一 URL：`https://www.douyin.com/video/{aweme_id}`
+- JSON 文件作为唯一真实数据源（Single Source of Truth），Markdown 由 JSON 派生
+
+### ⚠️ 顺序语义（易踩坑）
+
+抖音 `collects/video/list` 返回的是**收藏夹当前顺序**（最新收藏在前），但本脚本采用**增量合并**：新视频只追加到本地列表**末尾**。因此：
+
+- **JSON 里的 `index: 1` ≠ 收藏夹当前第一条**。它只是本地文档最早入库的那条。
+- 用户说“收藏夹第一个/最新一条视频”时，必须取**本次实时 API 返回的第 1 条**，不能直接读 JSON 的 `index: 1`。
+- 需要“干净按线上顺序”的快照时：先把 `douyin-ai-favorites-links.json` 移开（备份），再运行采集，脚本会按线上顺序重建；用完自行决定保留还是还原备份。
+- 同一条视频的 `index` 会随合并重新编号，不要把 `index` 当作稳定标识，稳定标识只有 `aweme_id`。
+
+## 故障处理
+
+| 问题 | 处理 |
 |------|------|
-| \u767b\u5f55\u8fc7\u671f | \u5148\u8fd0\u884c `python browser_login.py login` |
-| Playwright \u672a\u5b89\u88c5 | \u5b89\u88c5 `pip install playwright && playwright install chromium` |
-| API \u72b6\u6001\u7801\u975e 0 | \u68c0\u67e5 `collects_id` \u662f\u5426\u53d8\u5316\uff08\u6296\u97f3\u53ef\u80fd\u66f4\u6362 ID\uff09 |
-| \u65e0\u65b0\u589e | \u6b63\u5e38\uff0c\u62a5\u544a `new=0` |
+| 登录过期 | 先运行 `python browser_login.py login` |
+| Playwright 未安装 | 安装 `pip install playwright && playwright install chromium` |
+| API 状态码非 0 | 检查 `collects_id` 是否变化（抖音可能更换 ID） |
+| 无新增 | 正常，报告 `new=0` |
+| **受限环境（沙箱/权限）下浏览器起不来** | 子进程可能写不了工作区外的路径，报 `EPERM mkdtemp`、Chrome `Lock file can not be created`、`ProcessSingleton` 失败等。做法：① 把 `TEMP`/`TMP` 指向工作区内目录；② 把 profile 复制到工作区内，并用 `DOUYIN_PROFILE_DIR` 指向它（`browser_login.py` 与采集脚本都会读取该变量）。 |
+| **`status` 报 `login_required` 但手机端明明已登录** | 可能是**假阴性**：profile 在工作区外、当前环境读不到 Cookie 时，`ctx.cookies()` 会返回 0，于是被判为未登录。先确认 profile 可读（`DOUYIN_PROFILE_DIR` 指向工作区内副本），再下“真的掉线”的结论；也可用浏览器打开 `douyin.com` 看页面是否显示「未登录」复核。 |
+| `Execution context was destroyed` | 登录成功后页面会跳转，接口校验可能撞上导航。`browser_login.py` 已对 `fetch_test()` 做 3 次重试；若仍出现，稍等几秒重跑 `status`，不要据此判定登录失败。 |
+| 报错只说“未找到可用浏览器” | 已改为输出每个通道（chrome / msedge / 内置 chromium）的真实异常，按提示定位：多为 profile 不可写、浏览器未安装或 profile 被占用。 |
 
-## \u4e0e douyin-to-obsidian \u7684\u8854\u63a5
+## 与 douyin-to-obsidian 的衔接
 
-\u91c7\u96c6\u5b8c\u6210\u540e\uff0cJSON \u6587\u4ef6\u4e2d\u7684\u6bcf\u6761\u8bb0\u5f55\u542b `url` \u5b57\u6bb5\uff0c\u53ef\u76f4\u63a5\u4f20\u5165\uff1a
+采集完成后，JSON 文件中的每条记录含 `url` 字段，可直接传入：
 
 ```powershell
+# 知识库合入流程（推荐）：只取转录，不落盘，正式笔记按知识库模板写入
+py -3.10 D:\my_knowledgebase\tools\douyin-to-obsidian\douyin_to_obsidian.py --link "https://www.douyin.com/video/7665634161000009014" --target personal --no-save --author "作者名"
+
+# 需要脚本自带的极简原始稿时才省略 --no-save
 py -3.10 D:\my_knowledgebase\tools\douyin-to-obsidian\douyin_to_obsidian.py --link "https://www.douyin.com/video/7665634161000009014" --target personal
 ```
 
-\u6279\u91cf\u5904\u7406\u65f6\u904d\u5386 JSON \u7684 `url` \u5b57\u6bb5\u5373\u53ef\u3002
+批量处理时遍历 JSON 的 `url` 字段即可；结束时脚本会打印 `__RESULT__` JSON（含 `transcript`），便于直接取用。

@@ -1,12 +1,12 @@
 ---
 title: douyin-ai-favorites
-date: 2026-07-28
+date: 2026-10-09
 ---
 
-# Ai favorites (101 items)
+# Ai favorites (120 items)
 
-> Updated: 2026-07-28
-> New this run: 0
+> Updated: 2026-10-09
+> New this run: 19
 
 ---
 
@@ -312,3 +312,60 @@ date: 2026-07-28
 
 101. **怎么用好Obsidian插件来武装自己的知识库？ 视频分为两部分：** @Next蔡蔡
    URL: https://www.douyin.com/video/7640017984693587226
+
+102. **帮你操作windows的开源项目** @企鹅加德
+   URL: https://www.douyin.com/video/7693757870375319142
+
+103. **AI 开发小程序技巧分享 #Codex #DeepSeek #编程 微信开发者工具选择** @刘多鱼
+   URL: https://www.douyin.com/video/7686011826010730874
+
+104. **AI岗位需求暴涨-全程教你使用AI完成数据分析项目 教程省流版：** @不知渭河-退休版
+   URL: https://www.douyin.com/video/7669408826453544235
+
+105. **wechatauto-replica：微信4.1.12自动化 【开源】微信 4.x 也能用 Python 自动化了！wechatauto-replica 库全解析** @樊渊的人机
+   URL: https://www.douyin.com/video/7673065359368342799
+
+106. **本地OCR识别工具，批量搞定扫描 各类图片文档文件文字提取 Umi‑OCR，Windows 平台开源免费离线 OCR 工具，MIT 协议完全免费无水印、无功能限制。** @阿龙工具箱（主页）
+   URL: https://www.douyin.com/video/7677491086461390114
+
+107. **腾讯二面：Agent长任务上下文怎么压缩 每天体验一场大厂面试，今天分享腾讯二面真题：Agent长任务为什么会越执行越偏？上下文压缩做不好是关键！视频详细拆解了6道连环追问，从保留哪些信息、为什么要结构化、触发时机，到信息丢失检测、与...** @小哲讲面经
+   URL: https://www.douyin.com/video/7674987502272400659
+
+108. **手搓了一个插件，我将 dsh对话摊成一张地图！ 最近自己做了个开源小插件 dsh-synapse，可以把 DeepSeek Harness 里的会话做成了非线性对话的形式、把对话追问和 fork 分支放到一张画布上看。复杂任务终于不用...** @凉面ya
+   URL: https://www.douyin.com/video/7675399352143154466
+
+109. **如何用用deepseek-harness控制米家智能！ 一切皆插件的思想，高度自由的架构，造就了一千个人心里有一千个deepseek-harness！ 开发流程 米家智能家居插件 ……版本过低，升级后可展示全部信息** @松子什么都不会
+   URL: https://www.douyin.com/video/7675416545770596849
+
+110. **DeepSeek Harness 插件怎么选？ 我从 1000 多个里挑了 6 个。 刚下载好 DeepSeek Harness，不知道该装哪些插件？这期我从 DSH Marke……版本过低，升级后可展示全部信息** @林阿福
+   URL: https://www.douyin.com/video/7674761331983820667
+
+111. **语音识别 转换 完整字幕！复旦团队新产品！ #moss #asr #ai语音 #语音识别#ai工具** @盛宴学AI
+   URL: https://www.douyin.com/video/7675488160511511850
+
+112. **先码住！Harness 十个高🌟插件！DeepSeek Harness 不只是一个 AI 编程工具。 配上合适的插件，它能逐步变成一个更顺手的工作台：界面更清晰、终端交互更方便、浏……版本过低，升级后可展示全部信息** @李不白 Zephyr
+   URL: https://www.douyin.com/video/7674404517789964214
+
+113. **给大家普及一下拿下ai agent开发岗需要达到的强度! #ai #agent #大模型 #找工作 #人工智能** @27小赵学AI
+   URL: https://www.douyin.com/video/7672334453456309554
+
+114. **你的电脑都能跑什么大模型？这个网站都知道。#AI #大模型 #网站分享** @傅怼怼的AI生活
+   URL: https://www.douyin.com/video/7626390292660342042
+
+115. **你的AI工作台一关就消失?3步给它一个永久网址 #老陈是小登 #工作台 #AI #胡楚靓 #VibeCoding** @老陈是小登
+   URL: https://www.douyin.com/video/7670852327913344282
+
+116. **Matt 新 Skill：Wayfinder ✅ 只规划，不写码（Plans, doesn't do） ✅ 开会怎么扯就怎么说，不用完美 Prompt ✅ 在 GitHub / L……版本过低，升级后可展示全部信息** @Fancy
+   URL: https://www.douyin.com/video/7669711858962208326
+
+117. **给纯文本大模型装一双眼睛!DeepSeek 网页的识图模式, DeepSeek 官方 API 是纯文本模型,没有图片识别能力? 但网页版其实隐藏着一个"识图模式"——真正的多模态视……版本过低，升级后可展示全部信息** @fantasytat
+   URL: https://www.douyin.com/video/7670128190421934324
+
+118. **Codex 自带一套长期记忆系统 Memories，绝大部分人应该没有用过。它不是把聊天记录存下来，而是「旧会话提取 → 全局整理 → 新会话召回」的完整流水线。本期讲清三个阶段的底层机制、记忆目录结构、开关与增删改提示词，以及它和 ...** @李云放而已
+   URL: https://www.douyin.com/video/7668385619520867638
+
+119. **字节二面：Agent长期记忆怎么设计 每天体验一场大厂面试，今天拆解字节二面真题：Agent的长期记忆到底该怎么设计？很多人第一反应是把历史对话全塞进向量库，但这在线上极易造成记忆污染。生产级的长期记忆，其实是一套包含写入、更新、遗忘...** @小哲讲面经
+   URL: https://www.douyin.com/video/7667135791042268454
+
+120. **换电脑后，Codex 对话全没了？ 项目地址：github.com/CalebYcj/codex-rehome #codex #aiagent #智能体** @Caleb製造
+   URL: https://www.douyin.com/video/7662591310146145570

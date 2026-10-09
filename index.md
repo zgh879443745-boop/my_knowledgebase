@@ -1,7 +1,7 @@
 # AI 博主知识库 — 总索引
 
 > 基于 Karpathy/llm-wiki.md 模式，由 AI Agent 自动维护。
-> 最后更新: 2026-10-08
+> 最后更新: 2026-10-09
 
 ---
 
@@ -35,6 +35,7 @@
 |----|------|------|------|
 | [抖音-LLM Wiki 和 GBrain 真正的差别](personal/notes/抖音-LLM Wiki 和 GBrain 真正的差别-Frank的Agent实验室.md) | LLM Wiki 和 GBrain 真正的差别，不是谁检索更强 | #AI知识库 #LLM #Wiki #GBrain #Agent | ✅ 已导入 |
 | [抖音-公司要求学AI考证书指南](personal/notes/抖音-公司要求学AI考证书指南-宁说宁话.md) | 公司要求学AI，考哪个AI证书？ | #AI证书 #职场人学AI #简历加分 | ✅ 已导入 |
+| [抖音-帮你操作windows的开源项目](personal/notes/抖音-帮你操作windows的开源项目-企鹅加德.md) | Windows-MCP：用 MCP 操作 Windows（UI Automation，视觉可选） | #MCP #Windows-MCP #Windows自动化 #可访问性接口 #开源项目 | ✅ 已导入 |
 
 
 ---
@@ -161,7 +162,7 @@
 
 | 类别 | 条目数 |
 |------|--------|
-| 个人笔记 | 2 |
+| 个人笔记 | 3 |
 | Codex 笔记 | 1 |
 | Obsidian 笔记 | 0 |
 | MOC 主题索引 | 4 |
