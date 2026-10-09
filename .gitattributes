@@ -1,0 +1,4 @@
+# 补丁文件必须保持 LF 换行
+# 本仓库 core.autocrlf=true，若不显式声明，*.patch 检出时会被转成 CRLF，
+# 导致 `git apply` 在部分情况下解析失败（"No valid patches in input"）。
+*.patch text eol=lf

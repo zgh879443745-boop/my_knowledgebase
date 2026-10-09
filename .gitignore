@@ -23,6 +23,9 @@
 !.obsidian/plugins/obsidian-git/
 
 # ==================== 临时文件与大文件 ====================
+# 忽略第三方仓库的 .git 备份（vendoring 原位备份，仅本机保留）
+.vendor-backup/
+
 # 忽略下载的临时视频/音频文件
 *.mp4
 *.tmp
