@@ -76,6 +76,24 @@
   - 索引更新状态。
   - 核心观点总结（从视频内容中提取）。
 
+#### 6. 提速清单（Agent 必读，避免重复踩坑）
+
+> 2026-12-23 沉淀：抖音入库曾因「沙箱试错 + 重复扫码 + 通读源码」耗时约 51 分钟，其中真正下载 + 转录仅约 11 分钟。以下规则把环境摩擦降到最低。
+
+1. **先判定子进程与沙箱**：抖音入库 = 浏览器采集 + 下载 + Whisper 转录，全走子进程（Playwright/ffmpeg），需命名管道。会话沙箱为 `workspace-write`/`read-only` 时，这些命令必须用 `danger-full-access` 提权；已是 `danger-full-access` 则直接跑。判断法：任务是否「启动浏览器 / 下载 / 转录 / 编译」？是 → 需要子进程。
+
+2. **环境变量按需设（非必须）**：
+   - `TEMP`/`TMP`：仅受限沙箱下设为工作区内可写目录（否则 Playwright 报 mkdtemp EPERM）；全访问下不设。
+   - `DOUYIN_PROFILE_DIR` / `DOUYIN_FAVORITES_PROFILE_DIR`：仅当登录 profile 不在默认 `%LOCALAPPDATA%` 位置时设；两者指向同一个已登录目录即可共享（布局已统一为 `system-profile-v2`）。
+
+3. **登录态先查再扫码**：先跑 `get-ai-video-link\.venv\Scripts\python.exe browser_login.py status`；两个 profile 都 `login_required` 才让用户扫码；复用现有 profile，禁止新建 profile 或重复扫码。
+
+4. **先跑后读**：先 `py -3.10 douyin_downloader.py --link "<url>" --action info` 看真实报错，再针对性读代码，不要通读源码。
+
+5. **取实时第一条，勿读缓存**：`personal/notes/douyin-ai-favorites-links.json` 的 `index:1` ≠ 收藏夹实时第一条；要实时顺序就重采（或备份清单后 `--max 1` 重建）。
+
+6. **模型按标题预判**：标题含英文/专名（Harness / Agent / System 1 / MCP 等）→ `small`；纯中文闲聊 → `base`。
+
 ---
 
 ## 🔥 流程二：AI 热点采集 → AI-Hotspots

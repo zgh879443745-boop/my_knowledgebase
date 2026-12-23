@@ -71,7 +71,9 @@ class BrowserSession:
         failures: list[str] = []
         for ch in channels:
             kwargs: dict[str, Any] = {
-                "user_data_dir": str(self.profile_dir),
+                # 与 douyin-favorites-to-knowledge 的 BrowserCollector 保持一致，
+                # 统一使用 system-profile-v2 子目录，使两套工具的登录态可共享。
+                "user_data_dir": str(self.profile_dir / "system-profile-v2"),
                 "headless": headless,
                 "viewport": {"width": 1280, "height": 800},
                 "locale": "zh-CN",
