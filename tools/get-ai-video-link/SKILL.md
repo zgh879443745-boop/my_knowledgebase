@@ -75,6 +75,14 @@ python browser_login.py logout   # 登出
 - **“第一条”要取实时顺序**：见上方「顺序语义」，`index: 1` 不是收藏夹第一条。
 - **受限环境先铺路**：若当前环境子进程写不了 `%TEMP%` / 用户目录，先设 `TEMP`、`TMP` 到工作区内，并把 profile 复制进工作区后用 `DOUYIN_PROFILE_DIR` 指定，再执行采集。
 
+### 登录会话连续性（新增强制规则）
+
+- 如果用户已经在抖音页面登录，采集脚本必须复用当前浏览器进程和同一个 profile，不能为了调用采集或转录再次启动一个新的 profile。
+- 本 Skill 的 profile 可能与 `douyin-favorites-to-knowledge`、`douyin-to-obsidian` 的 profile 不同。跨 Skill 衔接前，必须统一 `DOUYIN_PROFILE_DIR`/对应 profile，或连接当前已登录浏览器的页面上下文。
+- 新窗口显示登录页不等于登录失效。先检查当前已登录窗口；如果 profile 被占用或出现 `ProcessSingleton`/Lock file 错误，优先连接现有浏览器的 CDP 会话（例如 9229），不得复制 profile 后要求用户再次扫码。
+- 只有当前已登录页面明确显示未登录时，才执行 `browser_login.py login`；不要因子进程读不到 Cookie 就直接要求用户重复登录。
+- 仍须遵守“禁止缓存降级”规则：浏览器会话恢复失败时必须中断，不能从 JSON/Markdown 历史清单补取链接。
+
 ## 去重与防重机制
 
 - 去重键：`aweme_id`（抖音视频唯一标识）
@@ -101,6 +109,8 @@ python browser_login.py logout   # 登出
 | 无新增 | 正常，报告 `new=0` |
 | **受限环境（沙箱/权限）下浏览器起不来** | 子进程可能写不了工作区外的路径，报 `EPERM mkdtemp`、Chrome `Lock file can not be created`、`ProcessSingleton` 失败等。做法：① 把 `TEMP`/`TMP` 指向工作区内目录；② 把 profile 复制到工作区内，并用 `DOUYIN_PROFILE_DIR` 指向它（`browser_login.py` 与采集脚本都会读取该变量）。 |
 | **`status` 报 `login_required` 但手机端明明已登录** | 可能是**假阴性**：profile 在工作区外、当前环境读不到 Cookie 时，`ctx.cookies()` 会返回 0，于是被判为未登录。先确认 profile 可读（`DOUYIN_PROFILE_DIR` 指向工作区内副本），再下“真的掉线”的结论；也可用浏览器打开 `douyin.com` 看页面是否显示「未登录」复核。 |
+| **已登录窗口正常，但新窗口要求重新扫码** | 这是 profile/浏览器进程不连续，不要再次扫码；复用原窗口和原 profile，必要时连接当前浏览器的 CDP 会话。 |
+| **Cookie 文件显示已登录，但详情解析仍报 Fresh cookies** | Cookie 文件不是完整浏览器会话。优先在当前已登录页面请求 `aweme/detail` 获取实时详情，不要立即切换到新窗口或使用历史链接。 |
 | `Execution context was destroyed` | 登录成功后页面会跳转，接口校验可能撞上导航。`browser_login.py` 已对 `fetch_test()` 做 3 次重试；若仍出现，稍等几秒重跑 `status`，不要据此判定登录失败。 |
 | 报错只说“未找到可用浏览器” | 已改为输出每个通道（chrome / msedge / 内置 chromium）的真实异常，按提示定位：多为 profile 不可写、浏览器未安装或 profile 被占用。 |
 

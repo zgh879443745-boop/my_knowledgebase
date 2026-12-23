@@ -166,5 +166,14 @@ author: 作者名   # 仅在传入 --author 时出现
 | **转录错字明显偏多** | 换更大的模型：`--model small`（默认）或 `medium`；`base` 仅适合快速预览 |
 | **解析报 `Fresh cookies (not necessarily logged in) are needed`** | 抖音详情接口需要有效 Cookie。脚本按「持久化 Cookie → yt-dlp → 打开登录窗口」链路降级，可用环境变量显式指定有效会话：`DOUYIN_PERSISTENT_COOKIE_FILE`（Netscape 格式 Cookie 文件）、`DOUYIN_FAVORITES_PROFILE_DIR`（浏览器 profile 目录）。 |
 | **无人值守时突然弹出登录窗口并等待** | Cookie 全部失效时脚本会 `login_and_persist_cookie_file(timeout_seconds=300)` 打开可见窗口等扫码。这不是“登录态被人弄丢”，而是降级弹窗；请先用上面两个环境变量喂入有效会话，或事先登录 `douyin-favorites-to-knowledge`。注意该链路默认用的是 **douyin-favorites-to-knowledge 自己的 profile**，与 `get-ai-video-link` 的 profile 不是同一个。 |
+| **用户已登录，但脚本新开窗口后又要求扫码** | 不要重新扫码。先连接当前已登录浏览器并复用同一 profile；不同 Skill 的 profile 必须统一，profile 被占用时优先使用已有浏览器的 CDP 会话。 |
+| **Cookie 文件有效但 `yt-dlp` 仍报 Fresh cookies** | Cookie 文件不代表完整会话。若当前浏览器页面已登录，直接在该页面上下文请求 `aweme/detail`，使用本次返回的 `play_addr`，再调用本 Skill 内的 downloader、音频和 Whisper 流程；不得使用缓存地址。 |
 | **受限环境（沙箱/权限）下工具失败** | 子进程可能写不了工作区外路径。做法：① `TEMP`/`TMP` 指向工作区内；② profile 与 Cookie 文件都放到工作区内，用上面两个环境变量指向它们。 |
 | **出现 `-未知作者` 的稿子** | 未传 `--author` 时的默认命名；知识库合入请用 `--no-save`，避免产生半成品稿 |
+
+### 本地转录质量规则（新增）
+
+- 中文 AI 技术视频默认使用 `small` 或更大模型；`base` 只能用于快速预览。
+- 如果视频包含项目名、产品名、英文术语或命令，`base` 转录后必须重点复核专名；出现明显同音错误时，应改用 `small` 重新转录，而不是只依赖少量 `text_corrections.json` 替换。
+- 下载/转录过程中如果输出大量进度行，使用 Skill 内部函数时关闭进度显示，避免终端输出阻塞；无论成功或失败，都要清理视频、音频和中间 JSON。
+- 临时 Cookie、profile 副本和转录文件不得进入笔记或日志，也不得提交到 Git。

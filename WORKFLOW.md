@@ -23,6 +23,14 @@
   - 检查 `ffmpeg` 是否在 PATH 中（Skill 依赖）。
 - **Skill 调用**：**必须**指定使用 `douyin-to-obsidian` (路径：`D:\my_knowledgebase\tools\douyin-to-obsidian\`)。**禁止使用其他工具或手动下载。**
 
+#### 1.5 登录会话连续性（强制，避免重复扫码）
+- 用户已经在抖音窗口登录时，先复用当前正在运行的浏览器进程和 profile，不得为了调用下一个步骤重新打开一个新的 profile 或新的登录窗口。
+- `get-ai-video-link`、`douyin-favorites-to-knowledge`、`douyin-to-obsidian` 可能默认使用不同的 profile。三者必须显式统一到同一个可读写 profile，或直接连接当前已登录浏览器的页面上下文；不得把“新窗口显示登录页”误判为账号掉线。
+- 如果 profile 被占用、出现 `ProcessSingleton`/Lock file 错误，禁止复制 profile 后再次扫码。优先连接现有浏览器的远程调试会话（例如 CDP 端口 9229）；只有当前已登录页面本身显示未登录时，才请求用户重新登录。
+- Cookie 文件能够导出不等于 `yt-dlp` 一定能解析抖音详情。出现 `Fresh cookies (not necessarily logged in) are needed` 时，先复核当前浏览器页面和会话，不得立即打开第二个登录窗口。
+- 标准 CLI 解析失败但当前浏览器确认已登录时，允许在项目 Skill 范围内从当前页面请求 `aweme/detail`，取得本次会话生成的 `play_addr`，再交给 `douyin_downloader.py` 的下载、音频和转录函数继续处理。该路径仍必须使用当前实时视频地址，禁止使用缓存链接。
+- 处理完成后仅保留正式笔记和必要日志；Cookie、profile 副本、视频、音频、转录中间 JSON 均放入临时目录，禁止进入笔记、日志或 Git 提交。
+
 #### 2. 内容提取与修正
 - **执行 Skill**：运行 `py -3.10 D:\my_knowledgebase\tools\douyin-to-obsidian\douyin_to_obsidian.py --link "链接" --target personal`（AI热点则用 `--target aihot`）。
 - **加载修正规则**：读取 `D:\my_knowledgebase\tools\douyin-to-obsidian\text_corrections.json`。
