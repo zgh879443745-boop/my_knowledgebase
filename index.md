@@ -74,6 +74,23 @@
 👉 [今日热点速览](今日热点速览.md) — 最近一次采集的热点中文标题
 
 ### 近期热点（hotspots/）
+- [抖音-AI Agent 开发岗需要达到什么程度](ai-hotspots/hotspots/抖音-AI Agent 开发岗需要达到什么程度-27小赵学AI.md) — AI Agent 求职学习路径与项目实践
+- [抖音-电脑能运行哪些大模型](ai-hotspots/hotspots/抖音-电脑能运行哪些大模型-傅怼怼的AI生活.md) — 本地模型硬件评估
+- [抖音-把 AI 工作台部署成公网网站](ai-hotspots/hotspots/抖音-把 AI 工作台部署成公网网站-老陈是小登.md) — 服务器部署、域名与安全凭据
+- [抖音-dsh-synapse：DeepSeek Harness 对话地图](ai-hotspots/hotspots/抖音-dsh-synapse：DeepSeek Harness 对话地图-良面Lab.md) — 非线性对话、分支与可视化工作台
+- [抖音-DeepSeek Harness 控制米家智能](ai-hotspots/hotspots/抖音-DeepSeek Harness 控制米家智能-BeataCare.md) — 插件化智能家居控制
+- [抖音-DeepSeek Harness 插件怎么选？6 个推荐](ai-hotspots/hotspots/抖音-DeepSeek Harness 插件怎么选？6 个推荐-林阿福.md) — 插件生态与工具组合
+- [抖音-MOSS：多人语音识别与完整字幕](ai-hotspots/hotspots/抖音-MOSS：多人语音识别与完整字幕-盛宴学AI.md) — ASR、说话人识别与字幕生成
+- [抖音-Windows-MCP：帮你操作 Windows 的开源项目](ai-hotspots/hotspots/抖音-Windows-MCP：帮你操作 Windows 的开源项目-企鹅加德.md) — Windows MCP、可访问性树与电脑自动化
+- [抖音-AI 开发微信小程序技巧：选择合适的 Skill](ai-hotspots/hotspots/抖音-AI 开发微信小程序技巧：选择合适的 Skill-刘多鱼.md) — 小程序开发环境与 Skill 选择
+- [抖音-用 AI 完成数据分析项目：从数据清洗到报告验证](ai-hotspots/hotspots/抖音-用 AI 完成数据分析项目：从数据清洗到报告验证-不知渭河-退休版.md) — AI 数据分析工作流与验证链
+- [抖音-Umi-OCR：本地离线 OCR 识别工具](ai-hotspots/hotspots/抖音-Umi-OCR：本地离线 OCR 识别工具-阿龙工具箱ALo.md) — 本地 OCR、隐私与批处理
+- [抖音-Agent 长任务上下文怎么压缩](ai-hotspots/hotspots/抖音-Agent 长任务上下文怎么压缩-小哲讲面经.md) — 上下文压缩、状态管理与回滚
+- [抖音-Vibe知识大赏：Super-agent 是什么？](ai-hotspots/hotspots/抖音-Vibe知识大赏：Super-agent 是什么？-小白debug.md) — Router/Walker、事件驱动与 Super Agent 架构
+- [抖音-动手前，先让AI拷问你：grill-me](ai-hotspots/hotspots/抖音-动手前，先让AI拷问你：grill-me-智行olo.md) — AI 编程需求澄清与审查流程
+- [抖音-让多个 Agent 共用同一份记忆](ai-hotspots/hotspots/抖音-让多个 Agent 共用同一份记忆-可事可乐.md) — 跨 Agent 共享记忆
+- [抖音-Filee 文件格式转换工具教程](ai-hotspots/hotspots/抖音-Filee 文件格式转换工具教程-鱼了个鱼.md) — 本地文件格式转换与快捷操作
+- [抖音-一周12万Star：高风险开源项目](ai-hotspots/hotspots/抖音-一周12万Star：高风险开源项目-赛博自由老爹.md) — Agent 软件分析能力与安全风险
 - [抖音-如何用AI赚企业的钱？开源项目拆解Agnes Harness](ai-hotspots/hotspots/抖音-如何用AI赚企业的钱？开源项目拆解Agnes Harness-数字游牧人Samuel.md) — 企业级 Agent 运行时、FDE 与 Agnes Harness
 - [抖音-如何在不同 Agent 之间交接工作流？](ai-hotspots/hotspots/抖音-如何在不同 Agent 之间交接工作流？-云八云.md) — Agent 工作流迁移与项目可移植性
 - [抖音-AI视频远景人脸一致性&清晰度硬控](ai-hotspots/hotspots/抖音-AI视频远景人脸一致性&清晰度硬控-李一帆.md) — AI 视频角色资产与远景一致性

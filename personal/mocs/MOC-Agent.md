@@ -21,6 +21,18 @@ date: 2026-07-29
 | [[抖音-帮你操作windows的开源项目-企鹅加德]] | Windows-MCP：MCP 操作 Windows，UI Automation 路线（视觉可选） |
 | [[抖音-如何用AI赚企业的钱？开源项目拆解Agnes Harness-数字游牧人Samuel]] | 企业级 Agent 运行时、插件化交付与审计 |
 | [[抖音-如何在不同 Agent 之间交接工作流？-云八云]] | Agent 工作流迁移、Skills/MCP 解耦与项目可移植性 |
+| [[抖音-Vibe知识大赏：Super-agent 是什么？-小白debug]] | Router/Walker、事件驱动与 Super Agent 架构 |
+| [[抖音-动手前，先让AI拷问你：grill-me-智行olo]] | Agent 编程前置澄清、测试、审查与复盘 |
+| [[抖音-让多个 Agent 共用同一份记忆-可事可乐]] | 跨 Agent 共享记忆与上下文连续性 |
+| [[抖音-一周12万Star：高风险开源项目-赛博自由老爹]] | Agent 软件分析能力与逆向安全边界 |
+| [[抖音-Windows-MCP：帮你操作 Windows 的开源项目-企鹅加德]] | Windows MCP、可访问性树与电脑自动化 |
+| [[抖音-AI 开发微信小程序技巧：选择合适的 Skill-刘多鱼]] | 小程序开发环境与 Skill 选择 |
+| [[抖音-Agent 长任务上下文怎么压缩-小哲讲面经]] | 上下文压缩、状态管理与回滚 |
+| [[抖音-dsh-synapse：DeepSeek Harness 对话地图-良面Lab]] | 非线性对话、分支与可视化工作台 |
+| [[抖音-DeepSeek Harness 控制米家智能-BeataCare]] | 插件化智能家居控制 |
+| [[抖音-DeepSeek Harness 插件怎么选？6 个推荐-林阿福]] | 插件生态与工具组合 |
+| [[抖音-AI Agent 开发岗需要达到什么程度-27小赵学AI]] | AI Agent 求职学习路径与项目实践 |
+| [[抖音-把 AI 工作台部署成公网网站-老陈是小登]] | 服务器部署、域名与安全凭据 |
 
 ## 🔗 关联概念
 

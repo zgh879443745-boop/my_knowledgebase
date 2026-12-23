@@ -113,10 +113,75 @@
   - ai-hotspots/hotspots/抖音-AI视频远景人脸一致性&清晰度硬控-李一帆.md
 - 处理：get-douyin-videolink + douyin-to-obsidian Skill；Whisper base 转录；应用 text_corrections.json 与人工专名修正；经用户确认后入库
 - 索引/MOC：已更新根索引 index.md 与 personal/mocs/MOC-Agent.md
+- 关联补充：Filee 笔记已加入 personal/mocs/MOC-AI学习路径.md
+- 关联补充：AI 视频远景人脸一致性笔记已加入 personal/mocs/MOC-AI学习路径.md
+
+## [2026-12-23] graph-check | 抖音「Ai」收藏夹后续 5 条入库后图谱检查
+- 报告：lint_reports/lint-graph-20261223.md
+- 扫描：64 个 Markdown 文件
+- 结果：幽灵节点 4 个，孤立笔记 25 篇；本次连续批次新增笔记孤立数 0
+- 处理：历史问题仅记录，不自动补链、创建概念页或归档
+
+## [2026-12-23] ingest | 抖音「Ai」收藏夹第 10–14 条合入 AI 热点库
+- 来源：当前登录抖音账号收藏夹实时顺序，以第 9 条为锚点继续获取
+- 保存路径：
+  - ai-hotspots/hotspots/抖音-Windows-MCP：帮你操作 Windows 的开源项目-企鹅加德.md
+  - ai-hotspots/hotspots/抖音-AI 开发微信小程序技巧：选择合适的 Skill-刘多鱼.md
+  - ai-hotspots/hotspots/抖音-用 AI 完成数据分析项目：从数据清洗到报告验证-不知渭河-退休版.md
+  - ai-hotspots/hotspots/抖音-Umi-OCR：本地离线 OCR 识别工具-阿龙工具箱ALo.md
+  - ai-hotspots/hotspots/抖音-Agent 长任务上下文怎么压缩-小哲讲面经.md
+- 处理：实时浏览器会话取详情；Whisper small 转录；应用 text_corrections.json 与人工术语修正；经用户确认后入库
+- 索引/MOC：已更新根索引、MOC-Agent 与 MOC-AI学习路径
+
+## [2026-12-23] graph-check | 抖音「Ai」收藏夹累计 20 条入库后最终图谱检查
+- 报告：lint_reports/lint-graph-20261223.md
+- 扫描：76 个 Markdown 文件
+- 结果：本轮累计新增笔记 20 篇均无孤立节点；幽灵节点 4 个，历史孤立笔记 25 篇
+- 处理：第 19 条失败视频未创建笔记；历史问题仅记录，不自动补链、创建概念页或归档
+
+## [2026-12-23] ingest | 抖音「Ai」收藏夹第 20–22 条合入 AI 热点库
+- 来源：当前登录抖音账号收藏夹实时顺序，以第 18 条为锚点继续获取
+- 结果：本轮 3 条全部完成转录、校正并经用户确认
+- 保存路径：
+  - ai-hotspots/hotspots/抖音-AI Agent 开发岗需要达到什么程度-27小赵学AI.md
+  - ai-hotspots/hotspots/抖音-电脑能运行哪些大模型-傅怼怼的AI生活.md
+  - ai-hotspots/hotspots/抖音-把 AI 工作台部署成公网网站-老陈是小登.md
+- 处理：实时浏览器会话取详情；Whisper small 转录；应用 text_corrections.json 与人工术语修正；经用户确认后入库
+- 索引/MOC：已更新根索引、MOC-Agent 与 MOC-AI学习路径
+
+## [2026-12-23] graph-check | 抖音「Ai」收藏夹第 10–14 条入库后图谱检查
+- 报告：lint_reports/lint-graph-20261223.md
+- 扫描：69 个 Markdown 文件
+- 结果：幽灵节点 4 个，孤立笔记 25 篇；本次新增笔记孤立数 0
+- 处理：历史问题仅记录，不自动补链、创建概念页或归档
+
 
 ## [2026-12-23] graph-check | 抖音「Ai」收藏夹 3 条视频入库后图谱检查
 - 报告：lint_reports/lint-graph-20261223.md
 - 扫描：59 个 Markdown 文件
 - 结果：幽灵节点 4 个，孤立笔记 26 篇；本次新增笔记孤立数 0
 - 处理：历史问题仅记录，不自动创建概念页、不自动补链或归档
+
+## [2026-12-23] ingest | 抖音「Ai」收藏夹后续 5 条视频合入 AI 热点库
+- 来源：当前登录抖音账号收藏夹实时顺序中，上次已处理第 4 条之后的第 5–9 条
+- 保存路径：
+  - ai-hotspots/hotspots/抖音-Vibe知识大赏：Super-agent 是什么？-小白debug.md
+  - ai-hotspots/hotspots/抖音-动手前，先让AI拷问你：grill-me-智行olo.md
+  - ai-hotspots/hotspots/抖音-让多个 Agent 共用同一份记忆-可事可乐.md
+  - ai-hotspots/hotspots/抖音-Filee 文件格式转换工具教程-鱼了个鱼.md
+  - ai-hotspots/hotspots/抖音-一周12万Star：高风险开源项目-赛博自由老爹.md
+- 处理：实时浏览器会话取详情；Whisper small 转录；网络中断后刷新播放地址并重试；应用 text_corrections.json 与人工专名修正；经用户确认后入库
+- 索引/MOC：已更新根索引 index.md 与 personal/mocs/MOC-Agent.md
+
+## [2026-12-23] ingest | 抖音「Ai」收藏夹第 15–18 条合入 AI 热点库
+- 来源：当前登录抖音账号收藏夹实时顺序，以第 14 条为锚点继续获取
+- 跳过：第 19 条 Harness 插件视频转录仅得到 7 个字，按规则不入库
+- 保存路径：
+  - ai-hotspots/hotspots/抖音-dsh-synapse：DeepSeek Harness 对话地图-良面Lab.md
+  - ai-hotspots/hotspots/抖音-DeepSeek Harness 控制米家智能-BeataCare.md
+  - ai-hotspots/hotspots/抖音-DeepSeek Harness 插件怎么选？6 个推荐-林阿福.md
+  - ai-hotspots/hotspots/抖音-MOSS：多人语音识别与完整字幕-盛宴学AI.md
+- 处理：实时浏览器会话取详情；Whisper small 转录；应用 text_corrections.json 与人工专名修正；经用户确认后入库
+- 索引/MOC：已更新根索引、MOC-Agent 与 MOC-AI学习路径
+
 
