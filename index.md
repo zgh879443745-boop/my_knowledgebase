@@ -1,7 +1,7 @@
 # AI 博主知识库 — 总索引
 
 > 基于 Karpathy/llm-wiki.md 模式，由 AI Agent 自动维护。
-> 最后更新: 2026-10-09
+> 最后更新: 2026-12-23
 
 ---
 
@@ -74,6 +74,9 @@
 👉 [今日热点速览](今日热点速览.md) — 最近一次采集的热点中文标题
 
 ### 近期热点（hotspots/）
+- [抖音-如何用AI赚企业的钱？开源项目拆解Agnes Harness](ai-hotspots/hotspots/抖音-如何用AI赚企业的钱？开源项目拆解Agnes Harness-数字游牧人Samuel.md) — 企业级 Agent 运行时、FDE 与 Agnes Harness
+- [抖音-如何在不同 Agent 之间交接工作流？](ai-hotspots/hotspots/抖音-如何在不同 Agent 之间交接工作流？-云八云.md) — Agent 工作流迁移与项目可移植性
+- [抖音-AI视频远景人脸一致性&清晰度硬控](ai-hotspots/hotspots/抖音-AI视频远景人脸一致性&清晰度硬控-李一帆.md) — AI 视频角色资产与远景一致性
 - [2026-10-19 AI热点](ai-hotspots/hotspots/AI热点-2026-10-19.md)
 - [2026-10-08 AI热点](ai-hotspots/hotspots/AI热点-2026-10-08.md)
 - [2026-09-08 AI热点](ai-hotspots/hotspots/AI热点-2026-09-08.md)

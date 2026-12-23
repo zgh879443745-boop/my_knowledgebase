@@ -19,6 +19,8 @@ date: 2026-07-29
 | [[抖音-Agent 接 SaaS 别直接塞密钥 Agent 想进邮箱、文档、数据表和代码仓库，真正危险的是凭证边界。OpenConnector 官方描述是开源认证...-未知作者]] | Agent 凭证安全，OpenConnector |
 | [[抖音-LLM Wiki 和 GBrain 真正的差别-Frank的Agent实验室]] | Agent 长期记忆，知识操作系统 |
 | [[抖音-帮你操作windows的开源项目-企鹅加德]] | Windows-MCP：MCP 操作 Windows，UI Automation 路线（视觉可选） |
+| [[抖音-如何用AI赚企业的钱？开源项目拆解Agnes Harness-数字游牧人Samuel]] | 企业级 Agent 运行时、插件化交付与审计 |
+| [[抖音-如何在不同 Agent 之间交接工作流？-云八云]] | Agent 工作流迁移、Skills/MCP 解耦与项目可移植性 |
 
 ## 🔗 关联概念
 

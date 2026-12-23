@@ -105,3 +105,18 @@
 - **偏差修正**: 视频「不截图」说法不严谨——Windows-MCP 保留 `Screenshot`/`Snapshot` 工具，准确表述为「默认走可访问性树、视觉可选」
 - **同步更新**: `index.md` 摘要与标签、`personal/mocs/MOC-Agent.md` 入口描述、笔记 frontmatter 标签新增 `Windows-MCP`
 - **图谱检查**: 幽灵节点仍为 1（`MCP`），未达 ≥3 阈值，`concepts/` 不新增页面
+## [2026-12-23] ingest | 抖音「Ai」收藏夹 3 条视频合入 AI 热点库
+- 来源：当前登录抖音账号的「Ai」收藏夹实时链接，未使用缓存链接或历史链接降级
+- 保存路径：
+  - ai-hotspots/hotspots/抖音-如何用AI赚企业的钱？开源项目拆解Agnes Harness-数字游牧人Samuel.md
+  - ai-hotspots/hotspots/抖音-如何在不同 Agent 之间交接工作流？-云八云.md
+  - ai-hotspots/hotspots/抖音-AI视频远景人脸一致性&清晰度硬控-李一帆.md
+- 处理：get-douyin-videolink + douyin-to-obsidian Skill；Whisper base 转录；应用 text_corrections.json 与人工专名修正；经用户确认后入库
+- 索引/MOC：已更新根索引 index.md 与 personal/mocs/MOC-Agent.md
+
+## [2026-12-23] graph-check | 抖音「Ai」收藏夹 3 条视频入库后图谱检查
+- 报告：lint_reports/lint-graph-20261223.md
+- 扫描：59 个 Markdown 文件
+- 结果：幽灵节点 4 个，孤立笔记 26 篇；本次新增笔记孤立数 0
+- 处理：历史问题仅记录，不自动创建概念页、不自动补链或归档
+
