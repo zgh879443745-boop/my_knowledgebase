@@ -11,10 +11,14 @@
             "id": "67d4acc9863d443e",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "关系图谱"
+              "type": "split-diff-view",
+              "state": {
+                "aFile": "今日热点速览.md",
+                "bFile": "今日热点速览.md",
+                "aRef": ""
+              },
+              "icon": "diff",
+              "title": "Diff: 今日热点速览  (Working Tree)"
             }
           }
         ]
@@ -202,6 +206,8 @@
   },
   "active": "67d4acc9863d443e",
   "lastOpenFiles": [
+    "AGENTS.md",
+    "今日热点速览.md",
     "personal/notes/MOC-Codex.md",
     "ai-hotspots/hotspots/AI热点-2026-08-03.md",
     "personal/notes/MOC-浏览器自动化.md",
@@ -236,8 +242,6 @@
     "tools/douyin-favorites-to-knowledge/skill/SKILL.md",
     "7568365600645385515.md",
     "7484525645540707594.md",
-    "7666386850314980648.md",
-    "7665905783553468857.md",
-    "7665812689277115897.md"
+    "7666386850314980648.md"
   ]
 }

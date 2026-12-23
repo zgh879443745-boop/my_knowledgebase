@@ -33,6 +33,11 @@ date: 2026-07-29
 | [[抖音-DeepSeek Harness 插件怎么选？6 个推荐-林阿福]] | 插件生态与工具组合 |
 | [[抖音-AI Agent 开发岗需要达到什么程度-27小赵学AI]] | AI Agent 求职学习路径与项目实践 |
 | [[抖音-把 AI 工作台部署成公网网站-老陈是小登]] | 服务器部署、域名与安全凭据 |
+| [[抖音-微信接入Codex，手机也能操控Ai干活了。-极深网络]] | CodexBridge、微信远程控制与移动 Agent |
+| [[抖音-Matt Pocock 新 Skill：Wayfinder-Fancy]] | 大型项目决策地图与规划流程 |
+| [[抖音-Codex 自带一套长期记忆系统 Memories-李云放而已]] | Codex Memories、长期记忆与按需召回 |
+| [[抖音-字节二面：Agent长期记忆怎么设计-小哲讲面经]] | Agent 用户状态、生命周期与可观测性 |
+| [[抖音-换电脑后，Codex 对话全没了？-Caleb製造]] | Codex Rehome 与跨平台工作流迁移 |
 
 ## 🔗 关联概念
 

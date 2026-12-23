@@ -133,6 +133,18 @@
 - 处理：实时浏览器会话取详情；Whisper small 转录；应用 text_corrections.json 与人工术语修正；经用户确认后入库
 - 索引/MOC：已更新根索引、MOC-Agent 与 MOC-AI学习路径
 
+## [2026-12-23] ingest | 抖音「Ai」收藏夹第 23–27 条合入 AI 热点库
+- 来源：当前登录抖音账号收藏夹实时顺序，以第 22 条为锚点继续获取
+- 结果：本轮 5 条完成实时详情获取、Whisper small 转录、术语校正并经用户确认
+- 保存路径：
+  - ai-hotspots/hotspots/抖音-微信接入Codex，手机也能操控Ai干活了。-极深网络.md
+  - ai-hotspots/hotspots/抖音-Matt Pocock 新 Skill：Wayfinder-Fancy.md
+  - ai-hotspots/hotspots/抖音-Codex 自带一套长期记忆系统 Memories-李云放而已.md
+  - ai-hotspots/hotspots/抖音-字节二面：Agent长期记忆怎么设计-小哲讲面经.md
+  - ai-hotspots/hotspots/抖音-换电脑后，Codex 对话全没了？-Caleb製造.md
+- 处理：复用当前 CDP 登录会话；未使用缓存链接或新登录窗口；应用 text_corrections.json 与人工专名修正
+- 索引/MOC：已更新根索引 index.md、MOC-Agent 与 MOC-Codex
+
 ## [2026-12-23] graph-check | 抖音「Ai」收藏夹累计 20 条入库后最终图谱检查
 - 报告：lint_reports/lint-graph-20261223.md
 - 扫描：76 个 Markdown 文件
@@ -183,5 +195,14 @@
   - ai-hotspots/hotspots/抖音-MOSS：多人语音识别与完整字幕-盛宴学AI.md
 - 处理：实时浏览器会话取详情；Whisper small 转录；应用 text_corrections.json 与人工专名修正；经用户确认后入库
 - 索引/MOC：已更新根索引、MOC-Agent 与 MOC-AI学习路径
+
+## [2026-12-23] ingest | AI 热点采集（AIHOT 日报）
+- 采集源：AIHOT REST API v1（https://aihot.news/api/v1/dailies/latest）
+- 日报日期：2026-12-23；版块条目 12 条 + 今日重点 3 条 + 快讯 10 条
+- 保存路径：
+  - ai-hotspots/hotspots/AI热点-2026-12-23.md
+  - 今日热点速览.md（速览版）
+- 索引：已更新 index.md「🔥 AI 行业热点库」近期热点段落
+- 备注：AIHOT 旧接口 /api/public/* 已于 2026-10-31 停用，本次将 fetch_aihot.py 迁移至 /api/v1（读取 report 字段、字段映射 source→source.name、url→links.original，并新增「今日重点」「快讯」版块；UA 更新为 aihot-api/2.0.0 + 匿名 actor 标识）
 
 

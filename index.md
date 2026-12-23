@@ -74,6 +74,12 @@
 👉 [今日热点速览](今日热点速览.md) — 最近一次采集的热点中文标题
 
 ### 近期热点（hotspots/）
+- [2026-12-23 AI热点](ai-hotspots/hotspots/AI热点-2026-12-23.md)
+- [抖音-微信接入 Codex，手机也能操控 AI 干活了](ai-hotspots/hotspots/抖音-微信接入Codex，手机也能操控Ai干活了。-极深网络.md) — CodexBridge、微信远程控制与移动工作流
+- [抖音-Matt Pocock 新 Skill：Wayfinder](ai-hotspots/hotspots/抖音-Matt Pocock 新 Skill：Wayfinder-Fancy.md) — 大型项目决策地图与只规划不执行
+- [抖音-Codex 自带一套长期记忆系统 Memories](ai-hotspots/hotspots/抖音-Codex 自带一套长期记忆系统 Memories-李云放而已.md) — Codex Memories 三阶段记忆流水线
+- [抖音-字节二面：Agent 长期记忆怎么设计](ai-hotspots/hotspots/抖音-字节二面：Agent长期记忆怎么设计-小哲讲面经.md) — Agent 状态管理、生命周期与可观测性
+- [抖音-换电脑后，Codex 对话全没了？](ai-hotspots/hotspots/抖音-换电脑后，Codex 对话全没了？-Caleb製造.md) — Codex Rehome 跨平台迁移工作流
 - [抖音-AI Agent 开发岗需要达到什么程度](ai-hotspots/hotspots/抖音-AI Agent 开发岗需要达到什么程度-27小赵学AI.md) — AI Agent 求职学习路径与项目实践
 - [抖音-电脑能运行哪些大模型](ai-hotspots/hotspots/抖音-电脑能运行哪些大模型-傅怼怼的AI生活.md) — 本地模型硬件评估
 - [抖音-把 AI 工作台部署成公网网站](ai-hotspots/hotspots/抖音-把 AI 工作台部署成公网网站-老陈是小登.md) — 服务器部署、域名与安全凭据

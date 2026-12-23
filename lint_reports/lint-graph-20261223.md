@@ -88,4 +88,24 @@
 
 本轮目标已完成：20 条不重复视频链接正式入库。第 19 条失败视频按规则跳过，未创建笔记。历史问题仅记录，不自动修复。
 
+---
+
+## 第六次检查：第 23–27 条视频入库
+
+- 扫描文件：81 个
+- 本次新增 5 篇笔记的孤立数：0
+- 本轮累计新增 25 篇笔记的孤立数：0
+- 幽灵节点：4 个（均为历史问题）
+- 历史孤立笔记：25 篇
+
+本次新增笔记均已通过 MOC-Agent 或 MOC-Codex 建立入链。历史幽灵节点和孤立笔记仅记录，不自动补链、创建概念页或归档。
+
+本次新增笔记：
+
+- ai-hotspots/hotspots/抖音-微信接入Codex，手机也能操控Ai干活了。-极深网络.md
+- ai-hotspots/hotspots/抖音-Matt Pocock 新 Skill：Wayfinder-Fancy.md
+- ai-hotspots/hotspots/抖音-Codex 自带一套长期记忆系统 Memories-李云放而已.md
+- ai-hotspots/hotspots/抖音-字节二面：Agent长期记忆怎么设计-小哲讲面经.md
+- ai-hotspots/hotspots/抖音-换电脑后，Codex 对话全没了？-Caleb製造.md
+
 
