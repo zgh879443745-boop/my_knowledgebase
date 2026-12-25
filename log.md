@@ -205,4 +205,38 @@
 - 索引：已更新 index.md「🔥 AI 行业热点库」近期热点段落
 - 备注：AIHOT 旧接口 /api/public/* 已于 2026-10-31 停用，本次将 fetch_aihot.py 迁移至 /api/v1（读取 report 字段、字段映射 source→source.name、url→links.original，并新增「今日重点」「快讯」版块；UA 更新为 aihot-api/2.0.0 + 匿名 actor 标识）
 
+## [2026-12-24] ingest | 抖音「Ai」收藏夹实时第二条（新视频）合入个人知识库
+- **视频链接**: https://www.douyin.com/video/7720479294253698355
+- **视频标题**: 企业做 AI 落地，应该用哪个 Harness？
+- **视频作者**: 第四种黑猩猩
+- **来源说明**: 实时采集抖音「Ai」收藏夹（collects_id=7610341807192299291）。实时第一条「字节二面：Agent长期记忆怎么设计」已于 2026-12-23 入库为重复，经用户确认改为处理实时第二条新视频；未使用缓存清单/历史链接降级
+- **保存路径**: `personal/notes/抖音-企业做 AI 落地，应该用哪个 Harness？-第四种黑猩猩.md`
+- **转录处理**: Whisper small 转录；应用 text_corrections.json 与人工专名修正（Agnus→Agnes、MHS→MCP、Azint→Agent、Azint.md→AGENTS.md、公单→工单、复判→复盘、附用→复用 等），经用户确认
+- **关联建立**: related = [[抖音-如何用AI赚企业的钱？开源项目拆解Agnes Harness-数字游牧人Samuel]]、[[MOC-Agent]]；正文双链 [[Agent]]、[[Skills]]
+- **MOC 更新**: `personal/mocs/MOC-Agent.md` 已追加入口
+- **索引更新**: ✅ `index.md` 个人知识库段落（个人笔记 3 → 4），最后更新日期 2026-12-24
+
+## [2026-12-24] graph-check | 抖音「Ai」收藏夹新视频入库后图谱检查
+- 报告：lint_reports/lint-graph-20261224.md
+- 扫描：84 个 Markdown 文件
+- 结果：幽灵节点 4 个（均为历史问题），孤立笔记 27 篇（较上次 +2，为新增的 AI热点-2026-12-23/24 日报文件）
+- 本次新增笔记入链 0 孤立，出链全部命中既有页面，未新增幽灵节点
+- 处理：历史问题仅记录，不自动补链、创建概念页或归档
+
+## [2026-12-25] tooling | 抖音「Ai」收藏夹取链优化落地（next.cmd + 环境预置 + 术语表）
+- 新增 `tools/get-ai-video-link/next_unprocessed.py` + `next.cmd`：实时拉取收藏夹 → 对账已入库笔记 → 自动跳过重复 → 输出 `__NEXT__` JSON（第一条未入库视频 index/aweme_id/title/author/url）
+- 脚本内置：TEMP/TMP→`<repo>\.tmp`、DOUYIN_PROFILE_DIR→`<repo>\.tmp\douyin-profile`、API 重试 3 次、多页扫描（默认 200 条）
+- 修复对账口径：排除 `douyin-ai-favorites.md` 缓存清单（它含全部历史 aweme_id，不能当已入库证据）；aweme_id 用 `[0-9]{19}` 匹配 + 标题前 16 字回退匹配
+- 实测：扫描 173 条，前 8 条均判「已入库」，第一条未入库 = #20 `7674404517789964214`（李不白 Zephyr，12-23 曾因转录失败被跳过）
+- 文档更新：AGENTS.md 新增 A0（一条命令取收藏夹链接）；WORKFLOW.md 提速清单环境变量改「必须」+ next.cmd 首选入口 + Blocked by 重试；SKILL.md 增首选入口说明
+- `text_corrections.json` 增补 47 条修正对：Agnes Harness 专有名词（AGH/System 1/MCP/AGENTS.md 等）+ AI 技术同音字（公单→工单、复判→复盘、附用→复用 等）
+
+## [2026-12-25] asr | faster-whisper 安装与 A/B 实测（未改默认）
+- 安装 faster-whisper 1.2.1（py -3.10；依赖 ctranslate2 4.9.5 / onnxruntime / av 等）；首次下载 small 模型到 HF 缓存
+- 改造 `tools/douyin-to-obsidian/douyin_to_obsidian.py`：新增 `transcribe_with_faster_whisper` + `transcribe_audio` 分发；`config.py` 新增 `ASR_BACKEND`（默认 `whisper`），环境变量 `DOUYIN_ASR` 可覆盖；faster 失败自动回退 openai-whisper
+- A/B（同一 8.2 分钟音频，16 逻辑核 CPU 无独显）：openai-whisper small 354.3s；faster-whisper small int8 beam5 551.0s；beam1+VAD 153.9s；beam3+VAD 247.5s
+- 质量：beam1/3+VAD 相似度 0.951/0.959，出现 AGH→Agent、AGENTS.md→Agnis.md、漏句、作者名乱码 → 不达标
+- 决策：默认保持 whisper（质量优先）；faster-whisper 作为可选开关（`DOUYIN_ASR=faster-whisper`）
+- 文档：WORKFLOW.md 提速清单 #8、douyin-to-obsidian/SKILL.md 增 ASR 后端说明
+
 

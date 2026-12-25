@@ -43,6 +43,17 @@ python browser_login.py status   # 状态检查
 python browser_login.py logout   # 登出
 ```
 
+### ⚡ 首选入口：next.cmd（取「第一条未入库视频」）
+
+```powershell
+D:\my_knowledgebase\tools\get-ai-video-link\next.cmd
+```
+
+- 实时拉取收藏夹（不走缓存），对账已入库笔记并跳过重复，输出 `__NEXT__` JSON（`index/aweme_id/title/author/url`）。
+- 内置：`TEMP/TMP` 环境预置、`DOUYIN_PROFILE_DIR` 复用、API 重试 3 次、多页扫描（默认最多 200 条）。
+- `--json` 只输出 JSON；`--show-top N` 调展示条数。
+- 返回 `no_unprocessed` → 扫描范围内全部已入库，如实告诉用户。
+
 ## 运行流程
 
 1. **检查登录态**：未登录则报错，提示先运行 login
@@ -98,6 +109,7 @@ python browser_login.py logout   # 登出
 - 用户说“收藏夹第一个/最新一条视频”时，必须取**本次实时 API 返回的第 1 条**，不能直接读 JSON 的 `index: 1`。
 - 需要“干净按线上顺序”的快照时：先把 `douyin-ai-favorites-links.json` 移开（备份），再运行采集，脚本会按线上顺序重建；用完自行决定保留还是还原备份。
 - 同一条视频的 `index` 会随合并重新编号，不要把 `index` 当作稳定标识，稳定标识只有 `aweme_id`。
+- **推荐直接跑 `next.cmd`**：按实时顺序自动跳过已入库，返回「第一条未入库视频」；无需手工备份/重建缓存清单。
 
 ## 故障处理
 

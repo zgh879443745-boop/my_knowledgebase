@@ -20,6 +20,7 @@ date: 2026-07-29
 | [[抖音-LLM Wiki 和 GBrain 真正的差别-Frank的Agent实验室]] | Agent 长期记忆，知识操作系统 |
 | [[抖音-帮你操作windows的开源项目-企鹅加德]] | Windows-MCP：MCP 操作 Windows，UI Automation 路线（视觉可选） |
 | [[抖音-如何用AI赚企业的钱？开源项目拆解Agnes Harness-数字游牧人Samuel]] | 企业级 Agent 运行时、插件化交付与审计 |
+| [[抖音-企业做 AI 落地，应该用哪个 Harness？-第四种黑猩猩]] | Agnes Harness 企业落地：四层架构、RSI/System 1、分层插件与安全合规 |
 | [[抖音-如何在不同 Agent 之间交接工作流？-云八云]] | Agent 工作流迁移、Skills/MCP 解耦与项目可移植性 |
 | [[抖音-Vibe知识大赏：Super-agent 是什么？-小白debug]] | Router/Walker、事件驱动与 Super Agent 架构 |
 | [[抖音-动手前，先让AI拷问你：grill-me-智行olo]] | Agent 编程前置澄清、测试、审查与复盘 |

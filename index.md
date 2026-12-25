@@ -1,7 +1,7 @@
 # AI 博主知识库 — 总索引
 
 > 基于 Karpathy/llm-wiki.md 模式，由 AI Agent 自动维护。
-> 最后更新: 2026-12-23
+> 最后更新: 2026-12-24
 
 ---
 
@@ -36,6 +36,7 @@
 | [抖音-LLM Wiki 和 GBrain 真正的差别](personal/notes/抖音-LLM Wiki 和 GBrain 真正的差别-Frank的Agent实验室.md) | LLM Wiki 和 GBrain 真正的差别，不是谁检索更强 | #AI知识库 #LLM #Wiki #GBrain #Agent | ✅ 已导入 |
 | [抖音-公司要求学AI考证书指南](personal/notes/抖音-公司要求学AI考证书指南-宁说宁话.md) | 公司要求学AI，考哪个AI证书？ | #AI证书 #职场人学AI #简历加分 | ✅ 已导入 |
 | [抖音-帮你操作windows的开源项目](personal/notes/抖音-帮你操作windows的开源项目-企鹅加德.md) | Windows-MCP：用 MCP 操作 Windows（UI Automation，视觉可选） | #MCP #Windows-MCP #Windows自动化 #可访问性接口 #开源项目 | ✅ 已导入 |
+| [抖音-企业做 AI 落地，应该用哪个 Harness？](personal/notes/抖音-企业做 AI 落地，应该用哪个 Harness？-第四种黑猩猩.md) | Agnes Harness：企业级 Agent 运行时、System 1、RSI 与安全合规 | #AgnesHarness #企业AI落地 #AgentHarness #System1 #开源工具 | ✅ 已导入 |
 
 
 ---
@@ -74,6 +75,7 @@
 👉 [今日热点速览](今日热点速览.md) — 最近一次采集的热点中文标题
 
 ### 近期热点（hotspots/）
+- [2026-12-24 AI热点](ai-hotspots/hotspots/AI热点-2026-12-24.md)
 - [2026-12-23 AI热点](ai-hotspots/hotspots/AI热点-2026-12-23.md)
 - [抖音-微信接入 Codex，手机也能操控 AI 干活了](ai-hotspots/hotspots/抖音-微信接入Codex，手机也能操控Ai干活了。-极深网络.md) — CodexBridge、微信远程控制与移动工作流
 - [抖音-Matt Pocock 新 Skill：Wayfinder](ai-hotspots/hotspots/抖音-Matt Pocock 新 Skill：Wayfinder-Fancy.md) — 大型项目决策地图与只规划不执行
@@ -189,7 +191,7 @@
 
 | 类别 | 条目数 |
 |------|--------|
-| 个人笔记 | 3 |
+| 个人笔记 | 4 |
 | Codex 笔记 | 1 |
 | Obsidian 笔记 | 0 |
 | MOC 主题索引 | 4 |

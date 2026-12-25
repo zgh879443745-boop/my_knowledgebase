@@ -39,6 +39,8 @@ cfg = load_config()
 OBSIDIAN_PATH = getattr(cfg, 'OBSIDIAN_PATH', None) or Path.home() / "ObsidianVault"
 TEMP_PATH = getattr(cfg, 'TEMP_PATH', None) or SCRIPT_DIR / "douyin_temp"
 WHISPER_MODEL = getattr(cfg, 'WHISPER_MODEL', None) or "base"
+# ASR 后端：auto=优先 faster-whisper(CPU int8)，失败自动回退 openai-whisper；whisper=只用 openai-whisper
+ASR_BACKEND = (os.environ.get('DOUYIN_ASR') or getattr(cfg, 'ASR_BACKEND', None) or 'auto').strip().lower()
 PYTHON_PATH = getattr(cfg, 'PYTHON_PATH', None) or sys.executable
 
 TEXT_CORRECTIONS = {}
@@ -115,6 +117,32 @@ def extract_audio(video_path, audio_path=None):
     video.close()
     print(f"音频提取完成: {audio_path}")
     return Path(audio_path)
+
+
+def transcribe_with_faster_whisper(audio_path, model_name=None):
+    """faster-whisper（CTranslate2，CPU int8）转写；失败抛异常，由 transcribe_audio 回退。"""
+    from faster_whisper import WhisperModel
+
+    model_name = model_name or WHISPER_MODEL
+    print(f"正在加载 faster-whisper 模型 ({model_name}, CPU int8)...")
+    model = WhisperModel(model_name, device="cpu", compute_type="int8")
+    print("正在识别语音...")
+    # 本机 A/B（小音频 8.2 分钟）实测：beam5 反而比 openai-whisper 慢；beam1/3+VAD 快但质量下降。
+    # 这里用折中的 beam=3+VAD 供 DOUYIN_ASR=faster-whisper 显式选择。
+    segments, info = model.transcribe(str(audio_path), language="zh", beam_size=3, vad_filter=True)
+    text = "".join(seg.text for seg in segments).strip()
+    print(f"语音识别完成，共 {len(text)} 字")
+    return correct_text(text)
+
+
+def transcribe_audio(audio_path, model_name=None):
+    """按 ASR_BACKEND 选择转写后端（默认 auto：faster-whisper 优先，失败回退 openai-whisper）。"""
+    if ASR_BACKEND in ("auto", "faster", "faster-whisper", "faster_whisper"):
+        try:
+            return transcribe_with_faster_whisper(audio_path, model_name=model_name)
+        except Exception as exc:
+            print(f"⚠️ faster-whisper 不可用（{type(exc).__name__}: {exc}），回退 openai-whisper")
+    return transcribe_with_whisper(audio_path, model_name=model_name)
 
 
 def transcribe_with_whisper(audio_path, model_name=None):
@@ -231,7 +259,7 @@ def process_douyin_video(link, keep_temp=False, no_audio=False, target="personal
         audio_path = extract_audio(video_path)
 
         print("\n【步骤4】语音识别...")
-        transcript = transcribe_with_whisper(audio_path, model_name=model)
+        transcript = transcribe_audio(audio_path, model_name=model)
     else:
         print("⚠️  跳过音频处理，仅保存视频信息")
 

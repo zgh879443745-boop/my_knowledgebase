@@ -15,6 +15,10 @@ DEFAULT_CATEGORY = "产品资讯"
 
 WHISPER_MODEL = "base"
 
+# ASR 后端：whisper=openai-whisper（默认，质量优先）；auto/faster-whisper=用 faster-whisper（较快但质量有损）
+# 可用环境变量 DOUYIN_ASR 覆盖
+ASR_BACKEND = "whisper"
+
 PYTHON_PATH = sys.executable
 
 TEMP_PATH.mkdir(parents=True, exist_ok=True)

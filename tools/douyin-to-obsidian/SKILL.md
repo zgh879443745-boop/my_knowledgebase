@@ -177,3 +177,15 @@ author: 作者名   # 仅在传入 --author 时出现
 - 如果视频包含项目名、产品名、英文术语或命令，`base` 转录后必须重点复核专名；出现明显同音错误时，应改用 `small` 重新转录，而不是只依赖少量 `text_corrections.json` 替换。
 - 下载/转录过程中如果输出大量进度行，使用 Skill 内部函数时关闭进度显示，避免终端输出阻塞；无论成功或失败，都要清理视频、音频和中间 JSON。
 - 临时 Cookie、profile 副本和转录文件不得进入笔记或日志，也不得提交到 Git。
+
+### ASR 后端选择（ASR_BACKEND / DOUYIN_ASR，2026-12-25 A/B 实测）
+
+- 默认：`whisper`（openai-whisper，质量优先）。
+- 可选：`faster-whisper`（CPU int8，beam=3 + VAD）或 `auto`（优先 faster-whisper，失败自动回退 openai-whisper）。
+- 切换：改 `config.py` 的 `ASR_BACKEND`，或设环境变量 `DOUYIN_ASR=faster-whisper`（优先级更高）。
+- 本机（16 逻辑核 CPU、无独显）同一 8.2 分钟音频实测：
+  - openai-whisper small：354s
+  - faster-whisper small int8（默认 beam5）：551s（更慢）
+  - faster-whisper small int8（beam1+VAD）：154s，质量下降（相似度 0.951）
+  - faster-whisper small int8（beam3+VAD）：248s（约 1.4×），质量仍下降（AGH→Agent、AGENTS.md→Agnis.md、漏句、作者名乱码）
+- 结论：**质量优先默认 whisper**；赶时间才切 faster-whisper 并人工复核。装 faster-whisper 后首次会从 HuggingFace 下载模型（small 约 460MB）。

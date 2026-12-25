@@ -82,17 +82,30 @@
 
 1. **先判定子进程与沙箱**：抖音入库 = 浏览器采集 + 下载 + Whisper 转录，全走子进程（Playwright/ffmpeg），需命名管道。会话沙箱为 `workspace-write`/`read-only` 时，这些命令必须用 `danger-full-access` 提权；已是 `danger-full-access` 则直接跑。判断法：任务是否「启动浏览器 / 下载 / 转录 / 编译」？是 → 需要子进程。
 
-2. **环境变量按需设（非必须）**：
-   - `TEMP`/`TMP`：仅受限沙箱下设为工作区内可写目录（否则 Playwright 报 mkdtemp EPERM）；全访问下不设。
-   - `DOUYIN_PROFILE_DIR` / `DOUYIN_FAVORITES_PROFILE_DIR`：仅当登录 profile 不在默认 `%LOCALAPPDATA%` 位置时设；两者指向同一个已登录目录即可共享（布局已统一为 `system-profile-v2`）。
+2. **环境变量（必须；2026-12-24 实测：全访问下不设 TEMP/TMP 仍报 mkdtemp EPERM）**：
+   - `TEMP`/`TMP`：**必须**设为工作区可写目录 `D:\my_knowledgebase\.tmp`（否则 Playwright 报 `EPERM mkdtemp`）。
+   - `DOUYIN_PROFILE_DIR`：指向 `D:\my_knowledgebase\.tmp\douyin-profile`（已登录 profile 副本）。
+   - **省事**：直接跑 `tools\get-ai-video-link\next.cmd`，脚本已内置这些环境预置。
 
 3. **登录态先查再扫码**：先跑 `get-ai-video-link\.venv\Scripts\python.exe browser_login.py status`；两个 profile 都 `login_required` 才让用户扫码；复用现有 profile，禁止新建 profile 或重复扫码。
 
 4. **先跑后读**：先 `py -3.10 douyin_downloader.py --link "<url>" --action info` 看真实报错，再针对性读代码，不要通读源码。
 
-5. **取实时第一条，勿读缓存**：`personal/notes/douyin-ai-favorites-links.json` 的 `index:1` ≠ 收藏夹实时第一条；要实时顺序就重采（或备份清单后 `--max 1` 重建）。
+5. **取实时第一条，勿读缓存**：`personal/notes/douyin-ai-favorites-links.json` 的 `index:1` ≠ 收藏夹实时第一条。**直接跑**：
+
+   ```powershell
+   D:\my_knowledgebase\tools\get-ai-video-link\next.cmd
+   ```
+
+   它实时拉取收藏夹、自动跳过已入库笔记，给出「实时顺序中第一条未入库视频」的 `__NEXT__` JSON（含 url）。别再手工 grep 查重 + 问用户挑哪条。
+   - 对账只认 notes 里的 aweme_id / 标题；`douyin-ai-favorites.md` 缓存清单**不算**已入库。
+   - 实时第 1 条已入库（被重新收藏顶上来）→ 脚本自动取第一条未入库的。
 
 6. **模型按标题预判**：标题含英文/专名（Harness / Agent / System 1 / MCP 等）→ `small`；纯中文闲聊 → `base`。
+
+7. **「Blocked by」瞬时风控**：导航后先 `sleep 2s` 再 `fetch`；拿不到 JSON 就重试 3 次（`next_unprocessed.py` 已内置）。不要因一次失败就判登录失效或改读缓存。
+
+8. **ASR 后端（2026-12-25 A/B 实测 → 默认仍用 openai-whisper）**：已装 faster-whisper 1.2.1，`config.py` 的 `ASR_BACKEND` 默认 `whisper`；`DOUYIN_ASR=faster-whisper` 可切换（失败自动回退）。本机 16 核 CPU 同一 8.2 分钟音频：openai-whisper small 354s；faster-whisper(beam5) 551s 更慢；beam1+VAD 154s、beam3+VAD 248s 更快但质量下降（AGH→Agent、AGENTS.md→Agnis.md、漏句、作者名乱码，相似度 0.951/0.959）。→ **质量优先用 whisper**；只有赶时间才切 faster-whisper 并人工复核。
 
 ---
 
